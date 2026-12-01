@@ -89,6 +89,7 @@ python Scripts/build_patch.py --image-patch ReleaseAssets/title --output Work/re
 - `Greymarsh_子非鱼汉化1.0.zip` 面向 Steam Windows Build 22208557。玩家脚本用三个差分重建改动的游戏资源，并安装中文字体和字体支持组件。安装和卸载入口均使用 Windows 自带 PowerShell。
 - 在含中文与空格的隔离安装目录验证首次安装、重复安装、卸载与重装，检查五个游戏目标以及备份哈希。[补丁下载页](https://github.com/zfyu222/greymarsh-hanhua/releases/)
 - [发布封面](Dispatch/Artwork/title.png) 以 Steam 官方商店横幅为参考制作，来源载于 [制作记录](Dispatch/Artwork/source.json)。
+- 2026-12-01 发布 [v1.0](https://github.com/zfyu222/greymarsh-hanhua/releases/tag/v1.0)。正式 ZIP 经匿名下载核对，SHA-256 为 `e1b6a9a8642b85db4969dc407a0dcd24700a0399000965cf9f19bc96b7e50827`。公开工程已通过原文重建和五个补丁目标的构建验证。
 
 ## 版本记录
 - 2026-11-28 - 初始化汉化项目工作区（start-translate skill）
