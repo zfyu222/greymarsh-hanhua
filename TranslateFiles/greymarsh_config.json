@@ -1,0 +1,10 @@
+{
+  "workflow": "custom",
+  "backend": "api",
+  "source_language": "英语",
+  "target_language": "简体中文",
+  "placeholder_family_overrides": {
+    "square_bracket": "\\[(?:ENEMY|DAMAGE|FILL IN DYNAMICALLY)\\]"
+  },
+  "style": "灰暗、朴素的奇幻冒险书。叙事延续第二人称，用自然的简体中文传达氛围和动作细节。保留人物各自的讲话口吻。选项用简洁动词或短语，战斗、库存、设置与地图保持清楚简短。Greymarsh 暂按『灰沼』处理，明确指城市时可写『灰沼城』。保留原有文本格式、变量和首尾空白。动态战斗文字存在变量前后的独立片段，译法须能直接接敌人名称、伤害值等变量。"
+}

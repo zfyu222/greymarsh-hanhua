@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "status": "ready_for_engine_adapter",
+  "mode": "texture",
+  "translation_csv_sha256": "af50bccc950d1c0f9cf1ab5863ec3135c02b84569f2fd6b08a33ed62b76b590d",
+  "visual_review": {
+    "status": "static_pass",
+    "scope": "explicit_collected_ids_only"
+  },
+  "files": [
+    {
+      "image_id": "1476bc1089de2e9df44db677cd8701dd8b61bfaeea218c49b81c3639f37a53f7",
+      "path": "images/1476bc1089de2e9df44db677cd8701dd8b61bfaeea218c49b81c3639f37a53f7.png",
+      "sha256": "cb9f9a4e3459e9290fbf5a01ceacae62dd4a369d4e51373ceea3c2d88eba2f1b"
+    }
+  ]
+}

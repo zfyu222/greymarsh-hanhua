@@ -1,0 +1,95 @@
+# Greymarsh 汉化项目
+
+[下载简体中文补丁](https://github.com/zfyu222/greymarsh-hanhua/releases/)
+
+## 游戏信息
+- 原名：Greymarsh
+- 中文名：灰沼（暂译）
+- 开发商及发行商：Nimavoha Interactive
+- 发行平台：Steam（Windows），2023 年 4 月 7 日发行
+- 引擎：Unity 6000.3.9f1（Mono，本地 Steam Build 22208557）
+- 原语言：英语
+
+## 游戏简介
+
+玩家在灰沼城中探索街巷、遗迹和竞技场，阅读剧情并选择接下来的行动。游戏以传统冒险书为灵感，结合分支剧情、回合制战斗和轻量物品管理。[Steam 商店](https://store.steampowered.com/app/2367690/Greymarsh/)
+
+## 汉化目标
+- 范围：剧情、对话、选项、界面及图片文字
+- 目标语言：简体中文
+- 图片文字翻译：启用
+
+## 图片文字流程
+- 选择记录：`localization_project.json`。
+- 启用时：常规解包 → `game-image-extract` → `game-translate`（常规/图片数据集独立）→ `game-image-repack` → 引擎回填。
+
+## 技术栈
+| 环节 | 工具 | 版本 |
+|------|------|------|
+| 提取 | dnSpy Console、Mono.Cecil、UnityPy 与 TypeTreeGeneratorAPI | UnityPy 1.25.4 |
+| 翻译 | StaticHanHua API 工作流 | 按本地选路配置实际使用 Codex CLI / `gpt-6-luna` |
+| 回填 | Mono.Cecil、UnityPy、TextMeshPro 动态字库 | UnityPy 1.25.4，Unity 6000.3.9f1 |
+
+## 文本提取
+
+- 共 2,525 条源文。托管程序集内有 2,071 条，覆盖五章、赫拉加王路线、库存及运行时战斗提示。场景与地图有 454 条，来自 `level1` 的 TextMeshPro 对象及场景管理器。
+- 用 dnSpy Console 确认显示路径，用 `Scripts/ManagedText` 枚举 `ldstr`，运行 `Scripts/extract_text.py` 生成单列 CSV。程序集文本由方法令牌和 IL 偏移定位。场景文本由 path ID 和字段路径定位。映射绑定源 CSV 及各处原文的 SHA-256。
+- 音效、天气、图片、场景和 Steam 成就的资源键保留原值。回填时保留动态拼接边界和富文本。
+- `Scripts/export_images.py` 从 Unity 序列化文件及 .resS 侧载文件导出 195 张纹理，按像素去重后有 193 张 OCR 输入。贴图绑定原始资源文件及 path ID。
+
+## 图片文字提取
+
+- PP-OCRv6 medium 在 CUDA 上覆盖全部 193 张去重纹理，再由本地 Qwen3-VL 8B 复核 52 张。对话代理从原图确认主菜单标题，另核查 22 张插画候选。
+- 标题位于 `sharedassets1.assets#25`，由主菜单的 `Title_image` 引用。原文、完整透明区域和证据绑定见 `greymarsh_images_text.mapping.json`。
+- `ImageText/review_summary.json` 记录素材范围、抽查结果及依据。范围中的标题交由独立译文工程处理。141 张纹理由模型筛选排除。
+
+## 翻译
+
+- 常规文本使用共用 API 流程，按本项目配置处理分章叙事、选项、短界面及动态战斗片段。
+- 全文术语提取及四维审校完成，冻结 22 个人物用词、67 个术语和 2 个保护项。「Greymarsh」定为「灰沼」，「King Hraga」定为「赫拉加王」，「The Pit」定为「斗坑」。对两个审校回复校正了原句摘录和术语适用范围，并用原任务校验提交，保留原始回复。
+- 方括号保护范围为 `[ENEMY]`、`[DAMAGE]` 和内部标记 `[FILL IN DYNAMICALLY]`。存档点提示正文可翻译并保留括号。修订仅命中该条提示，随后 2,525 条草稿全部通过机械校验。
+- 150 条随机试译全部通过程序检查。对话代理抽查各章剧情及界面，确认进入全文翻译。
+- 全部 2,525 条完成独立润色和六维审校。两条润色候选按原文恢复实际换行，四个审校批次使用已保存回复修复交接格式并重新收集。最终整轮检查无失败或未决争议。从原文与译文重新核对的 19 个中英混排候选均属于占位符、署名或 Steam 名称。正式导出记录见 [final_validation.json](TranslateFiles/reports/final_validation.json)。
+
+## 回填
+
+- `Scripts/build_patch.py` 按原文映射写回程序集和场景，构建中文字体回退，并导入静态检查通过的中文标题贴图。
+- 用原文完成一次隔离回放，复读确认 2,071 处程序集字符串和 454 处场景字段。主菜单标题纹理的序列化回放验证尺寸、像素和其他对象数据。
+- `Scripts/install_patch.py` 负责本机同步及恢复，安装目标和原件备份均使用 SHA-256 检查。
+- 已将通过正式译文检查的 5 个文件同步到本机 Steam 的 Greymarsh（Build 22208557）。部署后逐个核对程序集、场景、中文标题纹理及字体文件，原版文件备份在 `Work/original-build-22208557/`。字体使用思源宋体静态子集，包含 2,370 个映射码位。
+- 可直接从 Steam 启动本机测试。建议先查看主菜单、设置和新游戏开场，再检查地图、库存及首场战斗中的长文换行、动态数值和中文字符。
+- 恢复原版时在项目根目录运行 `python Scripts/install_patch.py --payload Work/test-payload --restore`。
+
+## 图片文字合入
+
+- 「灰沼」由独立图片译文工程正式导出并通过审校。使用思源宋体约 850 字重，复现原题字的米白字面与红色描边和投影。贴图保持 1280 × 229 和透明底。
+- 对清字底图和成图分别进行视觉复核。重新序列化后从 `sharedassets1.assets#25` 读回，像素与通过检查的 PNG 一致。
+
+## 已知问题
+
+- 本轮已通过静态构建、资源读回和安装校验。字体渲染、界面排版和游戏流程待实机测试。
+
+## 开发与构建
+
+- 译文位于 [常规文本](greymarsh_text_translated.csv) 和 [图片文字](greymarsh_images_text_translated.csv)。对应 [常规文本映射](greymarsh_text.mapping.json)、[图片映射](greymarsh_images_text.mapping.json) 和 [标题资源清单](ReleaseAssets/title/IMAGE_PATCH_MANIFEST.json)。
+- 将本仓库放在 [StaticHanHua](https://github.com/zfyu222/StaticHanHua) 的 `Projects/greymarsh` 下。为项目的 `Game` 建立指向 Windows Steam Build 22208557 原版游戏的目录联接。需有 Python 3.12、UnityPy 1.25.4、TypeTreeGeneratorAPI、Pillow、fontTools 和 .NET 8 SDK。准备工作区的 `Tools/BepInEx/bin/Unity.Mono/Mono.Cecil.dll`、`Tools/Fonts/NotoSC/NotoSerifSC-variable.ttf` 及共用资源映射工具。
+- 在项目根目录运行以下命令。程序重新提取本机英文，和公开映射逐条核对，再构建并读回校验译文、标题纹理和字体。公开工程的 [字体许可](Scripts/NotoSerifSC-OFL.txt) 随补丁分发。
+
+```powershell
+New-Item -ItemType Directory -Force Work | Out-Null
+dotnet run --project Scripts/ManagedText -c Release -- Game/Greymarsh_Data/Managed/Assembly-CSharp.dll Work/managed.json
+python Scripts/extract_text.py --source-only
+python Scripts/build_patch.py --image-patch ReleaseAssets/title --output Work/rebuilt
+```
+
+- [发布构建入口](Scripts/package_release.py) 另需本项目本地部署的载荷、原件备份和工作流验收库，以及工作区 `Projects/ctrl-alt-ego` 的 Windows Delta 工具与安装器适配。可以用 `--stage` 生成隔离回放载荷。
+
+## 对外发布
+
+- `Greymarsh_子非鱼汉化1.0.zip` 面向 Steam Windows Build 22208557。玩家脚本用三个差分重建改动的游戏资源，并安装中文字体和字体支持组件。安装和卸载入口均使用 Windows 自带 PowerShell。
+- 在含中文与空格的隔离安装目录验证首次安装、重复安装、卸载与重装，检查五个游戏目标以及备份哈希。[补丁下载页](https://github.com/zfyu222/greymarsh-hanhua/releases/)
+- [发布封面](Dispatch/Artwork/title.png) 以 Steam 官方商店横幅为参考制作，来源载于 [制作记录](Dispatch/Artwork/source.json)。
+
+## 版本记录
+- 2026-11-28 - 初始化汉化项目工作区（start-translate skill）
+- 2026-11-28 - 完成简体中文翻译及主菜单标题，安装到本机 Steam Build 22208557，交付实机测试。

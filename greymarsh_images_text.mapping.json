@@ -1,0 +1,79 @@
+{
+  "schema": 2,
+  "csv_sha256": "dd1919581cc37e42f23d8b2489d0db760f4ac983941b66797c082ae3046a058b",
+  "records": 1,
+  "regions": [
+    {
+      "csv_row": 1,
+      "image_id": "1476bc1089de2e9df44db677cd8701dd8b61bfaeea218c49b81c3639f37a53f7",
+      "region_id": "confirmed-1476bc1089de2e9d-0",
+      "box": [
+        0.0,
+        0.0,
+        1280.0,
+        229.0
+      ],
+      "sources": [
+        {
+          "path": "sharedassets1.assets_25.png",
+          "file_sha256": "fff4f4e9d597cc06fd9a663dfb8fb166e3650d16494069ccf063ba75fde04cee",
+          "image_id": "1476bc1089de2e9df44db677cd8701dd8b61bfaeea218c49b81c3639f37a53f7",
+          "width": 1280,
+          "height": 229,
+          "provenance": {
+            "asset_file": "sharedassets1.assets",
+            "path_id": 25,
+            "name": "thumbnail_Greymarch_MainMenu_logo",
+            "width": 1280,
+            "height": 229
+          }
+        }
+      ],
+      "confirmation": {
+        "status": "agent_visual_confirmed",
+        "reason": "主菜单原图可读到 Greymarsh。白色字面、红色厚投影及完整抗锯齿贴近纹理边缘，整张透明纹理用于游戏标题。",
+        "reviewer_type": "conversation_agent",
+        "model_label": null,
+        "evidence": "tiered\\agent\\af0ed4406cee89dd918ddb860ab54f3f96249be3ecb166b58d22a23922b56abe\\1.png",
+        "package_hash": "a7054c2909c3b60ec976b0f13963da4f1dcdcee2bb038908e151a280196ec4b4"
+      }
+    }
+  ],
+  "scan_hash": "fdbd3adcd84b60227686f436cb405263eebb74e86a90ed860a48988232199b0d",
+  "plan_hash": "971198fb1ff27a8c03ad54c2fe53d7e7b5d5297a15f74a7d31d7bf3db9bcaf8e",
+  "unresolved_image_ids": [
+    "0856b748af2452f821ef2a8637a667103edf8d94e5dd55d278dc58af2ad6e6ca",
+    "2160c06541b47b68559276304ce48f7b5e9b0515f23b2339277d9dbd0eaa8ff6",
+    "2d7d9cf8f0d77b9c5ee38e224dcccfb8c336afef2ad62cc63a0f7fa5ac974ac6",
+    "35a983d4b5925e6b8dde305923036e36586e620638dc6bd2ed2abc6b6a28b630",
+    "360ed2c5cece6aefe0033ba33c2fe4f7736ac237fef47a33744ecec67d03135f",
+    "4d6f1981e5c92edf9aec82b8066219f6303eabac4818af2566bb4400a561cc09",
+    "4e8bc6a6cba60ad236cf9897892d367678064c5b34deb1a2b6ca74514e23dfdf",
+    "56b77e0f98781fa5e68a6e0df442412ac16b44f3ea8814c5ab0889e6ac6763be",
+    "572706692de8e98a3b4f598d43ade7d7139de5d8c54ab9fc3145824027fa043f",
+    "5b86a4f93b3e8a9470775a5e7b1c885e80b799e80b78977c22d997ac9f7144c7",
+    "5ca7bb8c4325d47fca7e58f0bbe3ef81ef712ac56212f6b8dffa008440b93592",
+    "623776f859d946332657116e30454915f2de4c0ee0325c9ebd032d36e8d5d090",
+    "6f9ec5048de16bc1b60a442a6c43dd3dc8cf47c762afa79a32d289a8f2757381",
+    "735b01d461577ab6db63a01c86d4fc835759640b9a7cc47faa9e50f14ba8a872",
+    "84e30aa7d2244a40af336205783138ea9540c9630d9f3817531491acf3062e8a",
+    "90a11e4d32e388ff2e299ba8fa0edcf19a03f92d8817a8ed88a5e7b43cbcc730",
+    "a0be871c4e9295f3620edf628293a958cfc9f93e98196a2af7b393787d191c61",
+    "aaa6a82335a2384dc71f2fe4cb8cf6888ffe0cee1f8d05417ca1576c81d20a21",
+    "ab8445893840e09a6ac193b37e7696d2cfa0dd2398d9e3361ece9b6eb4e3922f",
+    "b0133a3b1f9ec80f3f6ccd90b2551eecf86534432562578870410bdb724bce55",
+    "b96de6a5f697ae4ba7b46c3db641b48cc888d5f92b0955ac2857eaa217192916",
+    "bb120193c5ae3e44deab5cc7457694126df0b4230f688292f79a7fa8e1ed8515",
+    "bb243bd6df5f5bbd9464b64a32d5448c8f5389ee406c20387f5398625dce0653",
+    "be7a13a03c62ace0da8c13a524464043a8e37adc59d9be38ffe163a773537704",
+    "c362764e358b0be02bee618aa52dbaec2387d724ffd1e910105369d37fafe1f5",
+    "cb140e50fb849a33b3b3b3436bde4f2ca5080e1b269550781e4883fcbab78e4a",
+    "d936e3cc7dbb382b24693e5afc845180ea738131ffe0c798e8dac6570f635845",
+    "dd537f258508cdbda977a975d4f3f17f42811abc5f6725c7396ac7af5720154c",
+    "dfb0fadc8975f33ff85af5f7254bc363a245194b4761d93f2d262cc2372bc829",
+    "eb47d4cd9c06a8be7e7139cfba4ab80569e0363ffa8b9109a5b751db17db2e1b",
+    "eeea95801e2ecd3e7d284a1650e5d0b5cebc19117644df803c7735f4827cbfbe"
+  ],
+  "scope": "visually_confirmed_subset",
+  "human_approval": false
+}
