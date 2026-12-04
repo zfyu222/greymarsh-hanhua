@@ -97,6 +97,7 @@ python Scripts/build_patch.py --image-patch ReleaseAssets/title --output Work/re
 - [发布封面](Dispatch/Artwork/title.png) 以 Steam 官方商店横幅为参考制作，来源载于 [制作记录](Dispatch/Artwork/source.json)。
 - 2026-12-01 发布 [v1.0](https://github.com/zfyu222/greymarsh-hanhua/releases/tag/v1.0)。正式 ZIP 经匿名下载核对，SHA-256 为 `e1b6a9a8642b85db4969dc407a0dcd24700a0399000965cf9f19bc96b7e50827`。公开工程已通过原文重建和五个补丁目标的构建验证。
 - `Greymarsh_子非鱼汉化1.1.zip` 继续支持 Steam Windows Build 22208557。正文保留中文字体行距，选项适配按钮实际高度，战斗属性按数值的实际字形行逐行对齐。本机同步载荷为 `Work/release-layout-v1.1`，五个目标已通过哈希校验。[v1.1 下载](https://github.com/zfyu222/greymarsh-hanhua/releases/tag/v1.1)
+- 2026-12-04 发布 v1.1。正式 ZIP 在含中文和空格的路径完成 v1.0 升级、重复安装、卸载、重装和错误载荷保留旧版文件的回放。匿名下载的 SHA-256 与本地一致，为 `eec9f72161e793bceea35c4ab2c15349acd7e29c3e047c5a1d22ad34245db98b`。
 
 ## 版本记录
 - 2026-11-28 - 初始化汉化项目工作区（start-translate skill）
