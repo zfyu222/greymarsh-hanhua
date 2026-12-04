@@ -28,7 +28,9 @@ namespace GreymarshChinese
                         global.Insert(0, fallback);
                 }
                 var fonts = new HashSet<TMP_FontAsset>();
-                foreach (TextMeshProUGUI label in Resources.FindObjectsOfTypeAll<TextMeshProUGUI>())
+                var labels = Resources.FindObjectsOfTypeAll<TextMeshProUGUI>();
+                var story = Array.Find(labels, label => label.name == "CurrentSituationItemText");
+                foreach (TextMeshProUGUI label in labels)
                 {
                     var original = label.font;
                     if (original != null && fonts.Add(original))
@@ -40,11 +42,13 @@ namespace GreymarshChinese
                     }
                     label.SetAllDirty();
                 }
+                ReadingLayout.Install(labels, story);
             }
             catch (Exception error)
             {
                 Debug.LogException(error);
             }
         }
+
     }
 }

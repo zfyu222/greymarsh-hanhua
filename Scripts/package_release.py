@@ -14,7 +14,6 @@ WORKSPACE = PROJECT.parents[1]
 TOOLS = WORKSPACE / ".agents/skills/game-release-patch/scripts"
 DELTA_TOOLS = WORKSPACE / "Projects/ctrl-alt-ego"
 DISPATCH = PROJECT / "Dispatch"
-PAYLOAD = PROJECT / "Work/test-payload"
 ORIGINAL = PROJECT / "Work/original-build-22208557"
 GAME = PROJECT / "Game"
 PLATFORM = "Steam Windows 版"
@@ -32,7 +31,7 @@ def write_json(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def stage(root, manifest):
+def stage(root, manifest, payload):
     helper = root / "汉化工具"
     helper.mkdir(parents=True)
     delta_tool = helper / "asset_delta.ps1"
@@ -46,7 +45,7 @@ def stage(root, manifest):
         replay = Path(replay_dir)
         for index, item in enumerate(manifest["files"], 1):
             relative = item["path"]
-            target = PAYLOAD / relative
+            target = payload / relative
             stock_hash = item["original_sha256"]
             if sha256(target) != item["sha256"]:
                 raise ValueError(f"Modified payload: {relative}")
@@ -85,24 +84,34 @@ def stage(root, manifest):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--release-date", default="2026-12-01")
+    parser.add_argument("--release-date", required=True)
+    parser.add_argument("--payload", type=Path, required=True)
+    parser.add_argument("--changes")
+    parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--stage", type=Path)
     parser.add_argument("--archive", action="store_true")
     args = parser.parse_args()
-    if bool(args.stage) == bool(args.archive):
-        parser.error("Use --stage for an isolated candidate or --archive for the final ZIP.")
-    manifest = read_json(PAYLOAD / "manifest.json")
-    entries = [(PAYLOAD / r["path"], PurePosixPath(r["path"])) for r in manifest["files"]]
+    if sum(bool(mode) for mode in (args.stage, args.archive, args.dry_run)) != 1:
+        parser.error("Use --dry-run, --stage or --archive.")
+    payload = args.payload.resolve()
+    manifest = read_json(payload / "manifest.json")
+    entries = [(payload / r["path"], PurePosixPath(r["path"])) for r in manifest["files"]]
     check_custom_quality(PROJECT, entries, VERSION, PLATFORM)
     version = next_version(DISPATCH, "Greymarsh")
     archive = DISPATCH / f"Greymarsh_子非鱼汉化{version}.zip"
-    links = read_json(DISPATCH / "release_links.json") if args.archive else {}
-    if args.archive and (version != "1.0" or not all(links.get(key) for key in
-            ("download_url", "mirror_url", "share_name"))):
-        raise ValueError("This first release requires the configured download links.")
+    links = read_json(DISPATCH / "release_links.json")
+    if not all(links.get(key) for key in ("download_url", "mirror_url", "share_name")):
+        raise ValueError("Configure the release and mirror links before packaging.")
+    if version != "1.0" and not args.changes:
+        parser.error("Provide --changes for an updated release.")
+    if args.dry_run:
+        print(archive)
+        for source, destination in entries:
+            print(f"{destination}  {sha256(source)}")
+        return
     root = DISPATCH / "Files" if args.archive else args.stage.resolve()
     manifest["staged_files"] = []
-    stage(root, manifest)
+    stage(root, manifest, payload)
     auxiliary = [
         dict(path=p.relative_to(root).as_posix(), sha256=sha256(p), size=p.stat().st_size)
         for p in sorted(root.rglob("*")) if p.is_file()
@@ -111,8 +120,7 @@ def main():
     write_json(root / "PATCH_MANIFEST.json",
                dict(archive=archive.name, created=args.release_date, install_mode="script",
                     files=manifest["staged_files"], auxiliary=auxiliary))
-    if args.archive:
-        guide = SimpleNamespace(
+    guide = SimpleNamespace(
             title="[子非鱼Ai汉化]《灰沼》/《Greymarsh》",
             steam_url="https://store.steampowered.com/app/2367690/",
             introduction="《灰沼》是一款黑暗奇幻文字冒险 RPG。阅读剧情并作出选择，在灰沼城探索街巷、遗迹和竞技场，通过回合制战斗与物品管理推进分支故事。",
@@ -120,13 +128,13 @@ def main():
             upgrade="覆盖解压新版补丁后，双击“安装汉化.cmd”。",
             uninstall="双击“卸载汉化.cmd”。", game_version=VERSION, platform=PLATFORM,
             coverage="简体中文剧情、对话、选项、战斗提示、地图、设置和主菜单标题。",
-            release_date=args.release_date, changes="首次发布",
+            release_date=args.release_date, changes=args.changes or "首次发布",
             download_url=links["download_url"], mirror_url=links["mirror_url"],
             share_name=links["share_name"], feedback_url=links.get("feedback_url"),
             feedback_name=links.get("feedback_name"))
-        (root / "补丁说明.txt").write_text(
-            make_guide(guide, version, previous_changelog(DISPATCH, "Greymarsh", version)),
-            encoding="utf-8-sig")
+    (root / "补丁说明.txt").write_text(
+        make_guide(guide, version, previous_changelog(DISPATCH, "Greymarsh", version)),
+        encoding="utf-8-sig")
     checksums = {p.relative_to(root).as_posix(): sha256(p) for p in sorted(root.rglob("*")) if p.is_file()}
     (root / "SHA256SUMS.txt").write_text(
         "".join(f"{digest}  {name}\n" for name, digest in checksums.items()), encoding="utf-8")

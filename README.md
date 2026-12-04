@@ -60,6 +60,12 @@
 - 可直接从 Steam 启动本机测试。建议先查看主菜单、设置和新游戏开场，再检查地图、库存及首场战斗中的长文换行、动态数值和中文字符。
 - 恢复原版时在项目根目录运行 `python Scripts/install_patch.py --payload Work/test-payload --restore`。
 
+### 2026-12-04 本机排版修订
+
+- 正文以书页上沿和第一项选择之间的空间排版。正文与选项会按各自的区域自动调整字号，保留段落和完整文字。中文回退字体保留自身行度量，自动适配时允许缩小字号，行距维持为各面板指定的值。
+- 属性表按照实际分隔线计算七行位置，标签和数值共享行中心。书页左下角的生命值、力量、战斗力和护甲各自为标签与数值预留独立区域。短标签、背包物品、难度描述和设置按各自可用空间适配。
+- 已从原版资源重新构建、读回核对 2,071 处托管文本。隔离运行用实际字形边界检查截图所涉两段正文及 16 段最长正文，同时检查四组状态标签和数值、七行属性对齐以及分辨率标题。已同步 `Work/layout-correction-payload` 至本机 Steam，五个目标文件均通过哈希校验。完整游戏流程仍待实机走查。恢复原版可用 `python Scripts/install_patch.py --payload Work/layout-correction-payload --restore`。
+
 ## 图片文字合入
 
 - 「灰沼」由独立图片译文工程正式导出并通过审校。使用思源宋体约 850 字重，复现原题字的米白字面与红色描边和投影。贴图保持 1280 × 229 和透明底。
@@ -67,7 +73,7 @@
 
 ## 已知问题
 
-- 本轮已通过静态构建、资源读回和安装校验。字体渲染、界面排版和游戏流程待实机测试。
+- v1.1 在隔离 Unity 游戏中检查了 575 个预置正文、1 个运行时拼接正文和 1,204 次选项摆放，包括斗坑入口的两种选项文本。覆盖背包 32 个槽位、玩家与敌方战斗数值、玩家属性、难度和设置。检查范围以排版回归为主，尚未逐条游玩所有分支。
 
 ## 开发与构建
 
@@ -82,7 +88,7 @@ python Scripts/extract_text.py --source-only
 python Scripts/build_patch.py --image-patch ReleaseAssets/title --output Work/rebuilt
 ```
 
-- [发布构建入口](Scripts/package_release.py) 另需本项目本地部署的载荷、原件备份和工作流验收库，以及工作区 `Projects/ctrl-alt-ego` 的 Windows Delta 工具与安装器适配。可以用 `--stage` 生成隔离回放载荷。
+- [发布构建入口](Scripts/package_release.py) 另需本项目本地部署的载荷、原件备份和工作流验收库，以及工作区 `Projects/ctrl-alt-ego` 的 Windows Delta 工具与安装器适配。用 `--payload` 指定已验收载荷目录，`--dry-run` 核对发布输入，`--stage` 生成隔离回放载荷。
 
 ## 对外发布
 
@@ -90,6 +96,7 @@ python Scripts/build_patch.py --image-patch ReleaseAssets/title --output Work/re
 - 在含中文与空格的隔离安装目录验证首次安装、重复安装、卸载与重装，检查五个游戏目标以及备份哈希。[补丁下载页](https://github.com/zfyu222/greymarsh-hanhua/releases/)
 - [发布封面](Dispatch/Artwork/title.png) 以 Steam 官方商店横幅为参考制作，来源载于 [制作记录](Dispatch/Artwork/source.json)。
 - 2026-12-01 发布 [v1.0](https://github.com/zfyu222/greymarsh-hanhua/releases/tag/v1.0)。正式 ZIP 经匿名下载核对，SHA-256 为 `e1b6a9a8642b85db4969dc407a0dcd24700a0399000965cf9f19bc96b7e50827`。公开工程已通过原文重建和五个补丁目标的构建验证。
+- `Greymarsh_子非鱼汉化1.1.zip` 继续支持 Steam Windows Build 22208557。正文保留中文字体行距，选项适配按钮实际高度，战斗属性按数值的实际字形行逐行对齐。本机同步载荷为 `Work/release-layout-v1.1`，五个目标已通过哈希校验。[v1.1 下载](https://github.com/zfyu222/greymarsh-hanhua/releases/tag/v1.1)
 
 ## 版本记录
 - 2026-11-28 - 初始化汉化项目工作区（start-translate skill）
