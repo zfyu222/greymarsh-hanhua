@@ -16,7 +16,8 @@ namespace GreymarshChinese
                 var rect = label.rectTransform;
                 var parent = rect.parent;
                 if (parent == null) continue;
-                if (parent.name.StartsWith("OptionButton", StringComparison.Ordinal))
+                if (parent.name.StartsWith("OptionButton", StringComparison.Ordinal)
+                    && label.name == "Text (TMP)")
                 {
                     rect.anchorMin = Vector2.zero;
                     rect.anchorMax = Vector2.one;

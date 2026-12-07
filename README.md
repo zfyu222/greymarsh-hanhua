@@ -66,6 +66,12 @@
 - 属性表按照实际分隔线计算七行位置，标签和数值共享行中心。书页左下角的生命值、力量、战斗力和护甲各自为标签与数值预留独立区域。短标签、背包物品、难度描述和设置按各自可用空间适配。
 - 已从原版资源重新构建、读回核对 2,071 处托管文本。隔离运行用实际字形边界检查截图所涉两段正文及 16 段最长正文，同时检查四组状态标签和数值、七行属性对齐以及分辨率标题。已同步 `Work/layout-correction-payload` 至本机 Steam，五个目标文件均通过哈希校验。完整游戏流程仍待实机走查。恢复原版可用 `python Scripts/install_patch.py --payload Work/layout-correction-payload --restore`。
 
+### 2026-12-07 选项分隔线
+
+- 选项文字和分隔线共用 TextMeshPro，旧版把分隔线也放进按钮文字区域，导致下划线换成三行并穿过文字。现在只对选项文字应用自适应布局，分隔线沿用场景里的原始位置和尺寸。
+- 用 Unity 的实际字形网格重放旧版，复现了三行分隔线。修正版检查了 1,204 次选项摆放，其中 1,189 次带横线，包括教程开场三项。四条分隔线均为单行，文字与对应横线的最小间距为 14.99 个布局单位。回归探针与结果保存在本地 `Work/layout-probe-v2/LayoutProbe.cs` 和 `Work/layout-probe-game-divider-*/layout-check.txt`。
+- 已将 `Work/layout-divider-payload` 同步到本机 Steam Build 22208557，校验了全部五个目标文件。恢复原版可运行 `python Scripts/install_patch.py --payload Work/layout-divider-payload --restore`。
+
 ## 图片文字合入
 
 - 「灰沼」由独立图片译文工程正式导出并通过审校。使用思源宋体约 850 字重，复现原题字的米白字面与红色描边和投影。贴图保持 1280 × 229 和透明底。
