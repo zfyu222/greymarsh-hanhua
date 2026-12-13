@@ -111,6 +111,7 @@ python Scripts/build_patch.py --image-patch ReleaseAssets/title --output Work/re
 - `Greymarsh_子非鱼汉化1.1.zip` 继续支持 Steam Windows Build 22208557。正文保留中文字体行距，选项适配按钮实际高度，战斗属性按数值的实际字形行逐行对齐。本机同步载荷为 `Work/release-layout-v1.1`，五个目标已通过哈希校验。[v1.1 下载](https://github.com/zfyu222/greymarsh-hanhua/releases/tag/v1.1)
 - 2026-12-04 发布 v1.1。正式 ZIP 在含中文和空格的路径完成 v1.0 升级、重复安装、卸载、重装和错误载荷保留旧版文件的回放。匿名下载的 SHA-256 与本地一致，为 `eec9f72161e793bceea35c4ab2c15349acd7e29c3e047c5a1d22ad34245db98b`。
 - 2026-12-07 发布 `Greymarsh_子非鱼汉化1.2.zip`，继续支持 Steam Windows Build 22208557。本版修复剧情选项文字和分隔线重叠，使用已部署的 `Work/layout-divider-payload`，包含五个安装目标。正式 ZIP 通过 v1.1 升级、重复安装、卸载、重装、错误载荷和文件校验回放。匿名下载的 SHA-256 为 `dbf5d1cb6a84fc25bc35e4b818fc68785c819b649e38e402c397dcb695e9a136`。[v1.2 下载](https://github.com/zfyu222/greymarsh-hanhua/releases/tag/v1.2)
+- 2026-12-13 发布 [v1.3](https://github.com/zfyu222/greymarsh-hanhua/releases/tag/v1.3)（Greymarsh_子非鱼汉化1.3.zip），适用 Steam Windows Build 22208557。使用 Work/map-layout-payload 的五个目标文件修复地图地名排版。已验证 v1.2 升级、重复安装、错误载荷保护、卸载与重装。匿名下载 SHA-256 为 `c6d8452875606c26339042d7a205884a16f4c1da1207d525c97ce3a6e292a503`。
 
 ## 版本记录
 - 2026-11-28 - 初始化汉化项目工作区（start-translate skill）
