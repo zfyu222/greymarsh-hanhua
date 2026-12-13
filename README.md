@@ -72,6 +72,12 @@
 - 用 Unity 的实际字形网格重放旧版，复现了三行分隔线。修正版检查了 1,204 次选项摆放，其中 1,189 次带横线，包括教程开场三项。四条分隔线均为单行，文字与对应横线的最小间距为 14.99 个布局单位。回归探针与结果保存在本地 `Work/layout-probe-v2/LayoutProbe.cs` 和 `Work/layout-probe-game-divider-*/layout-check.txt`。
 - 已将 `Work/layout-divider-payload` 同步到本机 Steam Build 22208557，校验了全部五个目标文件。恢复原版可运行 `python Scripts/install_patch.py --payload Work/layout-divider-payload --restore`。
 
+### 2026-12-13 地图节点
+
+- 按按钮的 IndicatingCurrentLocation 子对象识别地图地名。清除显示用硬换行和额外缩放，按纸签宽高留白、居中并调整字号，长地名按词尾分行。
+- 在隔离 Unity 中以 1280×800 和 1920×1080 启动检查。旧版 109 个节点有 29 个字形越界或报告溢出。修正版两次检查均无越界或溢出，核对了全部地名字符和多行间距。证据见 Work/layout-probe-game-map-final 和 Work/layout-probe-game-map-hd 下的 map.txt、layout-check.txt。未逐个点击快速旅行。
+- 已用 Work/map-layout-payload 同步到 Steam Build 22208557，五个目标文件校验通过。
+
 ## 图片文字合入
 
 - 「灰沼」由独立图片译文工程正式导出并通过审校。使用思源宋体约 850 字重，复现原题字的米白字面与红色描边和投影。贴图保持 1280 × 229 和透明底。

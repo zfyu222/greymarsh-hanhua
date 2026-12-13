@@ -16,7 +16,11 @@ namespace GreymarshChinese
                 var rect = label.rectTransform;
                 var parent = rect.parent;
                 if (parent == null) continue;
-                if (parent.name.StartsWith("OptionButton", StringComparison.Ordinal)
+                if (parent.Find("IndicatingCurrentLocation") != null && label.text.Any(IsHan))
+                {
+                    FitMapLabel(label);
+                }
+                else if (parent.name.StartsWith("OptionButton", StringComparison.Ordinal)
                     && label.name == "Text (TMP)")
                 {
                     rect.anchorMin = Vector2.zero;
@@ -108,6 +112,31 @@ namespace GreymarshChinese
             label.textWrappingMode = wrapping;
             label.lineSpacingAdjustment = 0;
             label.enableAutoSizing = true;
+        }
+
+        private static void FitMapLabel(TextMeshProUGUI label)
+        {
+            var rect = label.rectTransform;
+            rect.localScale = Vector3.one;
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = new Vector2(4, 3);
+            rect.offsetMax = new Vector2(-4, -3);
+            label.margin = Vector4.zero;
+            label.alignment = TextAlignmentOptions.Midline;
+            label.lineSpacing = 16;
+            label.paragraphSpacing = 0;
+
+            // English line breaks can leave a lone Chinese character between rows.
+            var name = label.text.Replace("\r", "").Replace("\n", "");
+            if (name.Length >= 5 && rect.rect.width < name.Length * 10 && rect.rect.height >= 30
+                && !name.EndsWith("街", StringComparison.Ordinal))
+            {
+                // Keep the suffix (酒馆, 宅邸, 南段, etc.) together on the second row.
+                name = name.Insert(name.Length - 2, "\n");
+            }
+            label.text = name;
+            Fit(label, 7, TextWrappingModes.NoWrap);
         }
 
         private static void SeparateHudColumns(TextMeshProUGUI label, TextMeshProUGUI value)
